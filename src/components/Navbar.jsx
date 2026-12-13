@@ -1,10 +1,140 @@
-import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import Logo from './Logo';
-const links = [{label:'Home',id:'home'},{label:'Event Categories',id:'event-categories'},{label:'Vendor Categories',id:'vendor-categories'},{label:'Blog',id:'blog'},{label:'About Us',id:'about'},{label:'Contact Us',id:'contact'}];
-export default function Navbar({onLogin}) {
- const [open,setOpen]=useState(false), [active,setActive]=useState('home'), [scrolled,setScrolled]=useState(false);
- useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>12);window.addEventListener('scroll',onScroll);const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-25% 0px -65% 0px'});links.forEach(l=>{const el=document.getElementById(l.id);if(el)obs.observe(el)});return()=>{window.removeEventListener('scroll',onScroll);obs.disconnect()}},[]);
- const navLinks=links.map(l=><a key={l.id} href={`#${l.id}`} onClick={()=>setOpen(false)} className={`flex min-h-11 items-center text-sm font-medium transition hover:text-crimson ${active===l.id?'text-crimson':'text-ink'}`}>{l.label}</a>);
- return <header className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled?'shadow-md':''}`}><nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3" aria-label="Main navigation"><Logo/><div className="hidden items-center gap-5 xl:flex">{navLinks}</div><div className="hidden items-center gap-2 xl:flex"><button onClick={()=>onLogin('Vendor')} className="min-h-11 rounded-full bg-crimson px-4 text-sm font-semibold text-white transition hover:bg-maroon">Login as Vendor</button><button onClick={()=>onLogin('Customer')} className="min-h-11 rounded-full bg-gold px-4 text-sm font-semibold text-white transition hover:brightness-95">Login as Customer</button></div><button className="grid h-11 w-11 place-items-center rounded-xl border border-rose-100 xl:hidden" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></nav>{open&&<div className="border-t border-rose-100 bg-white px-5 pb-5 shadow-lg xl:hidden"><div className="flex flex-col">{navLinks}</div><div className="mt-3 grid gap-2 sm:grid-cols-2"><button onClick={()=>{setOpen(false);onLogin('Vendor')}} className="min-h-11 rounded-full bg-crimson px-4 font-semibold text-white">Login as Vendor</button><button onClick={()=>{setOpen(false);onLogin('Customer')}} className="min-h-11 rounded-full bg-gold px-4 font-semibold text-white">Login as Customer</button></div></div>}</header>
+import { useState } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import Logo from "./Logo";
+
+const links = [
+  { label: "Home", id: "home" },
+  { label: "Events", id: "event-categories" },
+  { label: "Vendors", id: "vendor-categories" },
+  { label: "How It Works", id: "how-it-works" },
+  { label: "About Us", id: "about" },
+  { label: "Contact", id: "contact" }
+];
+
+export default function Navbar({ onLogin }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 border-b
+      border-rose-100 bg-white/95 shadow-sm backdrop-blur-xl">
+
+      <nav className="mx-auto flex max-w-7xl
+        items-center justify-between gap-5 px-5 py-4">
+
+        <Logo />
+
+        {/* Desktop navigation */}
+
+        <div className="hidden items-center gap-6 xl:flex">
+          {links.map(link => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className="text-sm font-medium text-ink
+                transition hover:text-crimson"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        {/* Desktop buttons */}
+
+        <div className="hidden items-center gap-3 xl:flex">
+
+          <button
+            onClick={() => onLogin("Vendor")}
+            className="rounded-full border border-crimson
+              px-4 py-3 text-sm font-semibold text-crimson
+              hover:bg-blush"
+          >
+            Vendor Login
+          </button>
+
+          <button
+            onClick={() => onLogin("Customer")}
+            className="px-2 text-sm font-semibold
+              text-ink hover:text-crimson"
+          >
+            Login
+          </button>
+
+          <a
+            href="#event-categories"
+            className="flex items-center gap-2 rounded-full
+              bg-crimson px-5 py-3 text-sm font-semibold
+              text-white hover:bg-maroon"
+          >
+            Plan My Event
+            <ArrowUpRight size={17} />
+          </a>
+
+        </div>
+
+        {/* Mobile menu button */}
+
+        <button
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="rounded-xl border p-3 xl:hidden"
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+
+      </nav>
+
+      {/* Mobile navigation */}
+
+      {open && (
+        <div className="space-y-4 border-t
+          bg-white p-6 xl:hidden">
+
+          {links.map(link => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={() => setOpen(false)}
+              className="block py-2 font-medium
+                hover:text-crimson"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <button
+            onClick={() => {
+              setOpen(false);
+              onLogin("Vendor");
+            }}
+            className="w-full rounded-full border
+              border-crimson py-3 text-crimson"
+          >
+            Vendor Login
+          </button>
+
+          <button
+            onClick={() => {
+              setOpen(false);
+              onLogin("Customer");
+            }}
+            className="w-full rounded-full
+              bg-crimson py-3 text-white"
+          >
+            Customer Login
+          </button>
+
+          <a
+            href="#event-planner"
+            onClick={() => setOpen(false)}
+            className="block rounded-full bg-maroon
+              py-3 text-center text-white"
+          >
+            Plan My Event
+          </a>
+
+        </div>
+      )}
+    </header>
+  );
 }

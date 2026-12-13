@@ -1,3 +1,125 @@
-import { Search, GitCompareArrows, MessageCircle, PartyPopper } from 'lucide-react'; import SectionHeading from './SectionHeading';
-const steps=[{title:'Search',text:'Explore event types, categories, and cities.',icon:Search},{title:'Compare',text:'Review profiles, ratings, and starting prices.',icon:GitCompareArrows},{title:'Connect',text:'Reach out to the vendors you love.',icon:MessageCircle},{title:'Celebrate',text:'Enjoy your event while the magic happens.',icon:PartyPopper}];
-export default function HowItWorks(){return <section id="how-it-works" className="bg-cream py-16 sm:py-20"><div className="mx-auto max-w-7xl px-4"><SectionHeading title="How HarEvent Works" description="Four simple steps from big idea to unforgettable celebration."/><div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">{steps.map((s,i)=>{const Icon=s.icon;return <div key={s.title} className="relative flex flex-col items-center px-3 text-center"><div className="relative grid h-20 w-20 place-items-center rounded-full bg-blush text-crimson"><Icon size={30}/><span className="absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full bg-crimson text-xs font-bold text-white">{i+1}</span></div><h3 className="mt-5 font-heading text-xl font-bold">{s.title}</h3><p className="mt-2 max-w-xs text-sm leading-6 text-stone-600">{s.text}</p>{i<3&&<span aria-hidden="true" className="absolute -bottom-5 left-1/2 hidden w-1/2 border-t-2 border-dotted border-gold lg:block"/>}</div>})}</div></div></section> }
+import {
+  CalendarDays,
+  Search,
+  GitCompareArrows,
+  PartyPopper,
+  ArrowRight
+} from "lucide-react";
+
+const steps = [
+  {
+    title: "Choose Your Event",
+    text: "Select your event type, preferred location and budget.",
+    icon: CalendarDays
+  },
+  {
+    title: "Discover Vendors",
+    text: "Explore professionals that match your event requirements.",
+    icon: Search
+  },
+  {
+    title: "Compare & Shortlist",
+    text: "Compare ratings, prices and save your favourite vendors.",
+    icon: GitCompareArrows
+  },
+  {
+    title: "Celebrate Your Event",
+    text: "Choose your perfect team and prepare for your celebration.",
+    icon: PartyPopper
+  }
+];
+
+export default function HowItWorks() {
+  return (
+    <section
+      id="how-it-works"
+      className="bg-white py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5">
+
+        <div className="mb-14 text-center">
+
+          <p className="mb-3 text-sm font-semibold
+            tracking-[0.2em] text-crimson">
+            SIMPLE. SMART. SEAMLESS.
+          </p>
+
+          <h2 className="font-heading text-4xl
+            font-bold text-ink md:text-5xl">
+            How HarEvent Works
+          </h2>
+
+          <div className="mx-auto mt-4 h-1
+            w-16 rounded-full bg-gold" />
+
+          <p className="mt-5 text-gray-600">
+            Four simple steps towards your perfect event.
+          </p>
+
+        </div>
+
+        <div className="grid gap-6
+          sm:grid-cols-2 lg:grid-cols-4">
+
+          {steps.map((step, index) => {
+
+            const Icon = step.icon;
+
+            return (
+              <div
+                key={step.title}
+                className="premium-card relative
+                  rounded-3xl border border-rose-100
+                  bg-cream p-7 text-center shadow-soft"
+              >
+
+                <span className="absolute right-5
+                  top-4 font-heading text-4xl
+                  font-bold text-crimson/15">
+                  0{index + 1}
+                </span>
+
+                <div className="mx-auto mb-6 flex
+                  h-20 w-20 items-center justify-center
+                  rounded-3xl bg-blush text-crimson">
+
+                  <Icon size={34} />
+
+                </div>
+
+                <h3 className="font-heading
+                  text-xl font-bold">
+                  {step.title}
+                </h3>
+
+                <p className="mt-3 text-sm
+                  leading-7 text-gray-600">
+                  {step.text}
+                </p>
+
+              </div>
+            );
+
+          })}
+
+        </div>
+
+        <div className="mt-12 text-center">
+
+          <a
+            href="#event-planner"
+            className="inline-flex items-center
+              gap-3 rounded-full bg-crimson
+              px-8 py-4 font-semibold text-white
+              hover:bg-maroon"
+          >
+            Start Planning
+            <ArrowRight size={18} />
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}

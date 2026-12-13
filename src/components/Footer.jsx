@@ -1,3 +1,228 @@
-import { Facebook, Instagram, Linkedin, Youtube, MapPin, Phone, Mail, Globe, Heart } from 'lucide-react'; import Logo from './Logo';
-const linkGroups=[{title:'Quick Links',links:[['Home','#home'],['Event Categories','#event-categories'],['Vendor Categories','#vendor-categories'],['How It Works','#how-it-works']]},{title:'For Customers',links:[['Explore Vendors','#vendor-results'],['Find an Event','#event-categories'],['About HarEvent','#about'],['Contact Support','#contact']]},{title:'For Vendors',links:[['Join as Vendor','#contact'],['Vendor Benefits','#about'],['List Your Services','#contact'],['Vendor Login','#home']]}];
-export default function Footer({onLogin}){return <footer id="contact" className="bg-maroon text-white"><div className="mx-auto grid max-w-7xl gap-9 px-4 py-12 sm:grid-cols-2 lg:grid-cols-5 lg:py-16"><div className="lg:col-span-1"><Logo light/><p className="mt-4 text-sm leading-7 text-white/70">Your trusted partner for finding the right people, places, and ideas for every celebration.</p><div className="mt-5 flex gap-2">{[[Facebook,'Facebook'],[Instagram,'Instagram'],[Linkedin,'LinkedIn'],[Youtube,'YouTube']].map(([Icon,label])=><a key={label} href="#contact" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition hover:bg-white/10"><Icon size={17}/></a>)}</div></div>{linkGroups.map(g=><div key={g.title}><h3 className="mb-4 font-heading text-lg font-bold">{g.title}</h3><ul className="space-y-3">{g.links.map(([label,href])=><li key={label}><a href={href} onClick={label==='Vendor Login'?e=>{e.preventDefault();onLogin('Vendor')}:undefined} className="text-sm text-white/70 transition hover:text-white">{label}</a></li>)}</ul></div>)}<div><h3 className="mb-4 font-heading text-lg font-bold">Contact Us</h3><ul className="space-y-4 text-sm text-white/70"><li className="flex gap-3"><MapPin size={17} className="shrink-0 text-amber-300"/>Pune, Maharashtra, India</li><li className="flex gap-3"><Phone size={17} className="shrink-0 text-amber-300"/>+91 98765 43210</li><li className="flex gap-3"><Mail size={17} className="shrink-0 text-amber-300"/>hello@harevent.in</li><li className="flex gap-3"><Globe size={17} className="shrink-0 text-amber-300"/>www.harevent.in</li></ul></div></div><div id="blog" className="border-t border-white/15"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-center text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:text-left"><p>© 2026 HarEvent LLP. All Rights Reserved.</p><div className="flex justify-center gap-5"><a href="#contact" className="hover:text-white">Privacy Policy</a><a href="#contact" className="hover:text-white">Terms &amp; Conditions</a></div><p className="flex items-center justify-center gap-1">Made for memorable moments <Heart size={12} className="text-rose-300" fill="currentColor"/></p></div></div></footer>}
+import {
+  MapPin,
+  Heart,
+  ArrowUpRight,
+  ArrowUp
+} from "lucide-react";
+
+import Logo from "./Logo";
+
+const groups = [
+  {
+    title: "Quick Links",
+    links: [
+      ["Home", "#home"],
+      ["About Us", "#about"],
+      ["How It Works", "#how-it-works"],
+      ["Event Gallery", "#event-gallery"],
+      ["Testimonials", "#testimonials"]
+    ]
+  },
+  {
+    title: "For Customers",
+    links: [
+      ["Explore Events", "#event-categories"],
+      ["Browse Vendors", "#vendor-results"],
+      ["Plan Your Event", "#event-planner"],
+      ["Vendor Categories", "#vendor-categories"]
+    ]
+  }
+];
+
+export default function Footer({ onLogin }) {
+
+  return (
+    <footer
+      id="contact"
+      className="bg-[#2B101B] text-white"
+    >
+
+      <div className="mx-auto max-w-7xl px-5">
+
+        {/* Footer call to action */}
+
+        <div className="flex flex-col gap-6
+          border-b border-white/15 py-12
+          md:flex-row md:items-center
+          md:justify-between">
+
+          <div>
+
+            <h2 className="font-heading
+              text-3xl font-bold text-[#E8C98C]">
+              Your Next Celebration Starts Here.
+            </h2>
+
+            <p className="mt-3 text-sm text-white/70">
+              Discover the right people for your special day.
+            </p>
+
+          </div>
+
+          <a
+            href="#event-planner"
+            className="inline-flex items-center
+              justify-center gap-2 rounded-full
+              bg-[#E8C98C] px-7 py-4
+              font-semibold text-maroon
+              hover:bg-white"
+          >
+            Plan My Event
+            <ArrowUpRight size={19} />
+          </a>
+
+        </div>
+
+        {/* Main footer content */}
+
+        <div className="grid gap-10 py-14
+          sm:grid-cols-2 lg:grid-cols-5">
+
+          {/* Brand */}
+
+          <div className="lg:col-span-2">
+
+            <Logo light />
+
+            <p className="mt-5 max-w-sm text-sm
+              leading-7 text-white/70">
+
+              Bringing beautiful celebrations and
+              talented event professionals together.
+              Plan smarter, discover more and make
+              every moment memorable.
+
+            </p>
+
+            <p className="mt-5 flex items-center
+              gap-2 text-sm text-white/70">
+
+              <MapPin size={18}
+                className="text-[#E8C98C]" />
+
+              Pune, Maharashtra, India
+
+            </p>
+
+          </div>
+
+          {/* Navigation links */}
+
+          {groups.map(group => (
+
+            <div key={group.title}>
+
+              <h3 className="mb-5 font-heading
+                text-xl font-bold text-[#E8C98C]">
+
+                {group.title}
+
+              </h3>
+
+              <ul className="space-y-4">
+
+                {group.links.map(([label, href]) => (
+
+                  <li key={label}>
+
+                    <a
+                      href={href}
+                      className="text-sm text-white/70
+                        hover:text-[#E8C98C]"
+                    >
+                      {label}
+                    </a>
+
+                  </li>
+
+                ))}
+
+              </ul>
+
+            </div>
+
+          ))}
+
+          {/* Vendor information */}
+
+          <div>
+
+            <h3 className="mb-5 font-heading
+              text-xl font-bold text-[#E8C98C]">
+              For Vendors
+            </h3>
+
+            <p className="text-sm leading-7
+              text-white/70">
+              Showcase your services and connect
+              with people planning events.
+            </p>
+
+            <button
+              onClick={() => onLogin("Vendor")}
+              className="mt-5 rounded-full border
+                border-[#E8C98C] px-5 py-3
+                text-sm font-semibold text-[#E8C98C]
+                hover:bg-white/10"
+            >
+              Vendor Login
+            </button>
+
+            <button
+              onClick={() => onLogin("Customer")}
+              className="mt-4 block text-sm
+                text-white/70 hover:text-white"
+            >
+              Customer Login
+            </button>
+
+          </div>
+
+        </div>
+
+        {/* Bottom footer */}
+
+        <div className="flex flex-col items-center
+          justify-between gap-4 border-t
+          border-white/15 py-6 text-center
+          text-xs text-white/60 md:flex-row">
+
+          <p>
+            © {new Date().getFullYear()} HarEvent.
+            All rights reserved.
+          </p>
+
+          <p className="flex items-center gap-2">
+
+            Made with
+
+            <Heart
+              size={14}
+              fill="#E8C98C"
+              color="#E8C98C"
+            />
+
+            for memorable moments.
+
+          </p>
+
+          <a
+            href="#home"
+            className="flex items-center gap-2
+              rounded-full border border-white/20
+              px-4 py-2 hover:text-white"
+          >
+
+            Back to Top
+
+            <ArrowUp size={15} />
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </footer>
+  );
+}
